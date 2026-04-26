@@ -1,4 +1,5 @@
 @use '../../styles/tokens' as t;
+@use '../../styles/mixins' as m;
 
 .field {
   display: flex;
@@ -18,5 +19,28 @@
 }
 
 .actions {
-  margin-top: t.$space-4;
+  display: flex;
+  gap: t.$space-3;
+  margin-top: t.$space-5;
+  flex-wrap: wrap;
+
+  @include m.mobile {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+// New subject inline input row
+.newSubjectRow {
+  display: flex;
+  gap: t.$space-2;
+  margin-top: t.$space-2;
+  align-items: flex-start;
+}
+
+.newSubjectInput {
+  flex: 1;
 }

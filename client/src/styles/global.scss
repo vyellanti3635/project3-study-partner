@@ -1,14 +1,14 @@
 // Global styles — import order matters:
-// 1. Our design tokens
+// 1. Our design tokens (custom variables)
 // 2. Our Bootstrap variable overrides (must come BEFORE Bootstrap)
 // 3. Bootstrap itself
-// 4. Base global styles
+// 4. Our global base styles
 
 @import 'tokens';
 @import 'variables';
 @import 'bootstrap/scss/bootstrap';
 
-// Global base styles
+// ---- Base reset / box-model ----
 *,
 *::before,
 *::after {
@@ -17,36 +17,105 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; // no fancy smooth scroll
 }
 
 body {
   margin: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: 1.55;
+  color: #111111;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-// Minimum tap targets — WCAG 2.5.5
+// ---- Minimum tap targets (WCAG 2.5.5 / Apple HIG: >= 44px) ----
 button,
-input,
-select,
-textarea,
+[type='button'],
+[type='submit'],
+[type='reset'],
 .btn {
   min-height: 44px;
 }
 
-// Form error message
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  min-height: 44px;
+}
+
+// Checkboxes and radio buttons keep their natural size
+input[type='checkbox'],
+input[type='radio'] {
+  min-height: unset;
+}
+
+// ---- Typography rhythm ----
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.5em;
+  color: #111111;
+}
+
+p {
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+// ---- Form elements ----
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+// ---- Global form error/alert styles ----
 .form-error {
-  color: #cc0000;
+  color: #b91c1c;
   font-size: 0.8125rem;
   margin-top: 4px;
   display: block;
 }
 
-// Alert for top-of-form errors
 .form-alert {
-  background-color: #fff8f8;
-  border: 1px solid #cc0000;
-  color: #cc0000;
+  background-color: #fef2f2;
+  border: 1px solid #b91c1c;
+  color: #b91c1c;
   padding: 10px 14px;
-  border-radius: 6px;
+  border-radius: 5px;
   margin-bottom: 16px;
   font-size: 0.875rem;
+}
+
+// ---- Utility overrides ----
+// Remove Bootstrap's blue focus ring — keep focus visible via outline
+:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+// Keep Bootstrap's focus-visible approach but no blue glow
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  box-shadow: none;
+  border-color: #111111;
+  outline: 2px solid #111111;
+  outline-offset: 1px;
+}
+
+// ---- Table consistent padding ----
+.table > :not(caption) > * > * {
+  padding: 0.5rem 0.75rem;
+}
+
+// ---- Strikethrough for completed tasks (shared) ----
+.task-completed {
+  text-decoration: line-through;
+  color: #666666;
 }

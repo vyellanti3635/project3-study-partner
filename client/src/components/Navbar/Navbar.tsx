@@ -19,7 +19,7 @@ export function Navbar({ variant }: Props) {
   };
 
   return (
-    <nav className={`navbar navbar-expand-md ${styles.navbar}`}>
+    <nav className={`navbar navbar-expand-md navbar-light ${styles.navbar}`}>
       <div className="container">
         <Link to="/" className={styles.brand}>
           StudyPartner

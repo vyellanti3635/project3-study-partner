@@ -410,27 +410,27 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 7 — Styling Polish and Responsive Breakpoints
 
-- [ ] 7.1 Lock the design tokens to the school-project aesthetic
+- [x] 7.1 Lock the design tokens to the school-project aesthetic
   - Refine `_tokens.scss`: greyscale palette plus a single dark accent (e.g., `#111` for primary, `#666` for secondary text, `#eee` for borders, white background). Spacing scale in 4px increments (4, 8, 12, 16, 24, 32). System font stack only — no Google Fonts. No gradients, no shadows beyond a single subtle 1px border. Update `_variables.scss` Bootstrap overrides to match.
   - Files: `client/src/styles/_tokens.scss`, `client/src/styles/_variables.scss`
   - Requirements: 11.2, 11.3
 
-- [ ] 7.2 Audit each page module SCSS for cohesion
+- [x] 7.2 Audit each page module SCSS for cohesion
   - Walk each page's `.module.scss` and replace any hardcoded color/spacing values with `@use` references to the tokens. Remove any decorative styles (animations, gradients, fancy shadows) that crept in. Keep selectors flat — no nesting beyond two levels.
   - Files: every `client/src/pages/**/*.module.scss` and `client/src/components/**/*.module.scss`
   - Requirements: 11.1, 11.4
 
-- [ ] 7.3 Implement the responsive breakpoint behavior
+- [x] 7.3 Implement the responsive breakpoint behavior
   - Add the breakpoint mixins (`mobile`, `tablet`, `desktop`) to `_mixins.scss`. Apply them: navbar collapses to hamburger at <= 480px; dashboard's two-column layout stacks on mobile; stat cards row goes 1x4 on desktop, 2x2 on tablet, 1x4 stacked on mobile; ensure no page horizontally scrolls at 375 / 768 / 1280 px.
   - Files: `client/src/styles/_mixins.scss`, plus the relevant page `.module.scss` files
   - Requirements: 10.1, 10.2, 10.3, 10.4
 
-- [ ] 7.4 Enforce the 44px minimum tap target
+- [x] 7.4 Enforce the 44px minimum tap target
   - Add a base style in `global.scss` ensuring all `<button>` and form inputs are at least 44px tall. Audit the wireframe-based pages to confirm no button slips below.
   - Files: `client/src/styles/global.scss`
   - Requirements: 10.5
 
-- [ ] 7.5 Manual responsive QA at three breakpoints
+- [x] 7.5 Manual responsive QA at three breakpoints
   - Use Chrome DevTools device emulation at 375px (iPhone SE), 768px (iPad), 1280px (desktop). Walk every page in both authenticated and unauthenticated states. Capture any horizontal scroll, overlapping text, or unreadable contrast and fix.
   - Files: (verification + small follow-up edits)
   - Requirements: 10.4
