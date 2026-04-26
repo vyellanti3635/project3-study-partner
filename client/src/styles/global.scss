@@ -1,0 +1,52 @@
+// Global styles — import order matters:
+// 1. Our design tokens
+// 2. Our Bootstrap variable overrides (must come BEFORE Bootstrap)
+// 3. Bootstrap itself
+// 4. Base global styles
+
+@import 'tokens';
+@import 'variables';
+@import 'bootstrap/scss/bootstrap';
+
+// Global base styles
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+// Minimum tap targets — WCAG 2.5.5
+button,
+input,
+select,
+textarea,
+.btn {
+  min-height: 44px;
+}
+
+// Form error message
+.form-error {
+  color: #cc0000;
+  font-size: 0.8125rem;
+  margin-top: 4px;
+  display: block;
+}
+
+// Alert for top-of-form errors
+.form-alert {
+  background-color: #fff8f8;
+  border: 1px solid #cc0000;
+  color: #cc0000;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}

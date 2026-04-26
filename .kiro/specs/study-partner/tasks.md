@@ -235,64 +235,64 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 4 — Frontend Scaffold
 
-- [ ] 4.1 Bootstrap the `client/` workspace with Vite
+- [x] 4.1 Bootstrap the `client/` workspace with Vite
   - Run `npm create vite@latest client -- --template react-ts` and merge into the monorepo. Add deps: `react-router-dom`, `axios`, `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `zod`, `bootstrap`, `sass`, `vite-plugin-pwa`. Confirm `npm run dev:client` boots Vite on 5173.
   - Files: `client/package.json`, `client/vite.config.ts`, `client/tsconfig.json`, `client/index.html`
   - Requirements: 14.1
 
-- [ ] 4.2 Configure Vite dev proxy for `/api/*` and the PWA plugin placeholder
+- [x] 4.2 Configure Vite dev proxy for `/api/*` and the PWA plugin placeholder
   - Edit `client/vite.config.ts` to proxy `/api` to `http://localhost:4000` in dev (preserving cookies). Import `vite-plugin-pwa` but leave a TODO comment for full PWA config (filled in Phase 8).
   - Files: `client/vite.config.ts`
   - Requirements: 14.1, 12.1
   - Depends on: 4.1
 
-- [ ] 4.3 Add the shared TypeScript types module
+- [x] 4.3 Add the shared TypeScript types module
   - Create `client/src/types/api.ts` with the exact types from design.md: `Priority`, `Status`, `User`, `Subject`, `Task`, `ApiResponse<T>`. Re-export anywhere they are needed.
   - Files: `client/src/types/api.ts`
   - Requirements: 6.9
 
-- [ ] 4.4 Build the configured axios client
+- [x] 4.4 Build the configured axios client
   - Create `client/src/api/client.ts` with `axios.create({ baseURL: '/api', withCredentials: true, timeout: 15000 })` and the response interceptor from design.md: redirect to `/login` on 401 only when `location.pathname.startsWith('/app')`. Add a request interceptor that no-ops in dev (placeholder for future logging).
   - Files: `client/src/api/client.ts`
   - Requirements: 4.1, 14.1
 
-- [ ] 4.5 Add the resource API modules
+- [x] 4.5 Add the resource API modules
   - Create `client/src/api/auth.ts` (`signup`, `login`, `logout`, `me`), `client/src/api/tasks.ts` (`list`, `today`, `upcoming`, `stats`, `getById`, `create`, `update`, `remove`), `client/src/api/subjects.ts` (`list`, `create`), `client/src/api/user.ts` (`updateProfile`, `changePassword`). Each module is a thin typed wrapper over `apiClient` that returns the unwrapped `data` field of the envelope (or throws).
   - Files: `client/src/api/auth.ts`, `client/src/api/tasks.ts`, `client/src/api/subjects.ts`, `client/src/api/user.ts`
   - Requirements: 5.2, 6.1, 8.2, 16.2
   - Depends on: 4.3, 4.4
 
-- [ ] 4.6 Build the AuthContext, AuthProvider, and useAuth hook
+- [x] 4.6 Build the AuthContext, AuthProvider, and useAuth hook
   - Create `client/src/auth/AuthContext.tsx` exporting the discriminated-union `AuthState` from design.md and the `AuthContextValue`. Create `client/src/auth/AuthProvider.tsx` that runs `GET /api/auth/me` on mount, exposes `signup`, `login`, `logout`, `refresh`. After login/signup, set state directly from the response (no second round-trip).
   - Files: `client/src/auth/AuthContext.tsx`, `client/src/auth/AuthProvider.tsx`
   - Requirements: 2.4, 3.3
   - Depends on: 4.5
 
-- [ ] 4.7 Build `<ProtectedRoute>`
+- [x] 4.7 Build `<ProtectedRoute>`
   - Create `client/src/auth/ProtectedRoute.tsx`: read `useAuth()`; if `loading`, render a small inline spinner (no fancy animation, just text "Loading…" is fine); if `unauthenticated`, render `<Navigate to="/login" replace />`; else render `<Outlet />`.
   - Files: `client/src/auth/ProtectedRoute.tsx`
   - Requirements: 4.1
   - Depends on: 4.6
 
-- [ ] 4.8 Set up React Router and React Query at the app root
+- [x] 4.8 Set up React Router and React Query at the app root
   - Edit `client/src/main.tsx` to wrap `<App />` with `<QueryClientProvider>`, `<BrowserRouter>`, and `<AuthProvider>`. Create `client/src/App.tsx` with a placeholder route table (just `/` -> "Hello" and `/login` -> "Login placeholder"); the real routes land in Phase 5 and 6.
   - Files: `client/src/main.tsx`, `client/src/App.tsx`
   - Requirements: 4.1
   - Depends on: 4.7
 
-- [ ] 4.9 Set up SASS pipeline and import Bootstrap
+- [x] 4.9 Set up SASS pipeline and import Bootstrap
   - Create `client/src/styles/_tokens.scss` (color, spacing, typography scale — keep it plain; B/W with one accent), `_variables.scss` (Bootstrap variable overrides), `_mixins.scss` (responsive breakpoint mixins), and `global.scss` that imports tokens, variables, Bootstrap, and mixins in that order. Import `global.scss` once from `main.tsx`.
   - Files: `client/src/styles/_tokens.scss`, `client/src/styles/_variables.scss`, `client/src/styles/_mixins.scss`, `client/src/styles/global.scss`, `client/src/main.tsx`
   - Requirements: 11.1, 11.2, 11.3, 11.5
   - Depends on: 4.8
 
-- [ ] 4.10 Build a couple of generic shared components
+- [x] 4.10 Build a couple of generic shared components
   - Create `client/src/components/FormField/FormField.tsx` (label + input/textarea/select + error message wrapper, accepting react-hook-form `register` props), `client/src/components/Toast/Toast.tsx` (simple in-page toast with auto-dismiss; B/W, no fancy animations), and `client/src/components/EmptyState/EmptyState.tsx`. Each ships its own `.module.scss`.
   - Files: `client/src/components/FormField/*`, `client/src/components/Toast/*`, `client/src/components/EmptyState/*`
   - Requirements: 1.4, 5.3, 7.5, 11.4
   - Depends on: 4.9
 
-- [ ] 4.11 Build the `useDebounce` and `useToast` hooks
+- [x] 4.11 Build the `useDebounce` and `useToast` hooks
   - Create `client/src/hooks/useDebounce.ts` (standard 250ms debounce hook) and `client/src/hooks/useToast.ts` (push-toast hook backed by a small context provider). Wire the `<ToastProvider>` near the app root.
   - Files: `client/src/hooks/useDebounce.ts`, `client/src/hooks/useToast.ts`, `client/src/components/Toast/ToastProvider.tsx`
   - Requirements: 7.3, 16.5
@@ -300,29 +300,29 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 5 — Auth Pages (Public)
 
-- [ ] 5.1 Build the Landing page
+- [x] 5.1 Build the Landing page
   - Create `client/src/pages/Landing/Landing.tsx` matching the wireframe: navbar (public variant), hero with headline + subhead + Sign Up / Log In CTA buttons, a 3-card features grid, footer. Plain typography, no gradients, no illustrations. Add `Landing.module.scss`.
   - Files: `client/src/pages/Landing/Landing.tsx`, `client/src/pages/Landing/Landing.module.scss`
   - Requirements: 10.3
 
-- [ ] 5.2 Build the public Navbar component
+- [x] 5.2 Build the public Navbar component
   - Create `client/src/components/Navbar/Navbar.tsx` with two variants: `public` (Sign Up + Log In links) and `auth` (Dashboard, My Tasks, Profile, Logout). Hamburger collapse on viewports <= 480px via Bootstrap's responsive nav. Plain B/W styling.
   - Files: `client/src/components/Navbar/Navbar.tsx`, `client/src/components/Navbar/Navbar.module.scss`
   - Requirements: 10.1, 10.2
 
-- [ ] 5.3 Build the Signup page
+- [x] 5.3 Build the Signup page
   - Create `client/src/pages/Signup/Signup.tsx` using `useForm<SignupInput>` with `zodResolver(signupSchema)`. Render four `<FormField>`s (name, email, password, confirmPassword). On submit, call `auth.signup`, then `navigate('/app/dashboard')`. Surface 409 ("Email is already in use") and 400 field errors inline. Include the link to `/login`.
   - Files: `client/src/pages/Signup/Signup.tsx`, `client/src/pages/Signup/Signup.module.scss`
   - Requirements: 1.1, 1.4, 1.5, 1.6
   - Depends on: 4.6, 4.10, 2.6
 
-- [ ] 5.4 Build the Login page
+- [x] 5.4 Build the Login page
   - Create `client/src/pages/Login/Login.tsx` using `useForm<LoginInput>` with `zodResolver(loginSchema)`. On submit, call `auth.login`, then `navigate('/app/dashboard')`. Surface 401 ("Incorrect email or password") inline above the form (do not point at a specific field, per Req 2.3). Include link to `/signup`.
   - Files: `client/src/pages/Login/Login.tsx`, `client/src/pages/Login/Login.module.scss`
   - Requirements: 2.1, 2.3
   - Depends on: 5.3
 
-- [ ] 5.5 Wire the public routes into the route table
+- [x] 5.5 Wire the public routes into the route table
   - Edit `client/src/App.tsx` to register `/`, `/signup`, `/login`, and a `*` `<NotFound />` placeholder. Both `/signup` and `/login` should redirect to `/app/dashboard` if `useAuth().status === 'authenticated'`.
   - Files: `client/src/App.tsx`, `client/src/pages/NotFound/NotFound.tsx`
   - Requirements: 1.6, 2.4

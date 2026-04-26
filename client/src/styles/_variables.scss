@@ -1,0 +1,50 @@
+// Bootstrap variable overrides — plain SCSS variables (no @use needed here)
+// Must be imported BEFORE bootstrap in global.scss
+
+// Primary color
+$primary: #111111;
+$secondary: #666666;
+
+// Body
+$body-bg: #ffffff;
+$body-color: #111111;
+
+// Font
+$font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.5;
+
+// Links
+$link-color: #111111;
+$link-decoration: underline;
+$link-hover-color: #333333;
+
+// Borders
+$border-color: #dddddd;
+$border-radius: 6px;
+$border-radius-sm: 4px;
+$border-radius-lg: 8px;
+
+// Input
+$input-border-color: #dddddd;
+$input-focus-border-color: #111111;
+$input-focus-box-shadow: none;
+
+// Buttons
+$btn-focus-box-shadow: none;
+$btn-border-radius: 6px;
+
+// Cards
+$card-border-color: #dddddd;
+$card-border-radius: 8px;
+
+// Navbar
+$navbar-light-color: #111111;
+$navbar-light-hover-color: #111111;
+$navbar-light-active-color: #111111;
+$navbar-light-brand-color: #111111;
+$navbar-padding-y: 0.75rem;
+
+// No decorative shadows or gradients
+$enable-shadows: false;
+$enable-gradients: false;
