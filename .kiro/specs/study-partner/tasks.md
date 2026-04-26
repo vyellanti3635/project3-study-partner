@@ -463,19 +463,19 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 9 — Production Build Wiring (Single Origin)
 
-- [ ] 9.1 Make Express serve the built React bundle in production
+- [x] 9.1 Make Express serve the built React bundle in production
   - In `server/src/app.ts`, after the API routes but before the `notFound` handler, mount `express.static(path.join(__dirname, '../../client/dist'))` and add a catch-all `app.get('*', ...)` that returns `client/dist/index.html` for any non-API GET. Guard both behind `if (env.NODE_ENV === 'production')`. Set `Cache-Control: public, max-age=31536000, immutable` for `assets/*` and `no-cache` for `index.html`.
   - Files: `server/src/app.ts`
   - Requirements: 14.1, 13.4
   - Depends on: 6.13
 
-- [ ] 9.2 Add the production build script at the root
+- [x] 9.2 Add the production build script at the root
   - Verify the root `package.json` `build` script runs `npm --workspace client run build` first, then `npm --workspace server run build`. Confirm `npm start` runs `node server/dist/index.js` and that running it locally with `NODE_ENV=production` serves both the SPA and the API on the same port.
   - Files: `package.json`, `server/package.json`
   - Requirements: 14.1, 14.4
   - Depends on: 9.1
 
-- [ ] 9.3 Local production smoke test
+- [x] 9.3 Local production smoke test
   - Build, then start the production server locally with a real `MONGODB_URI` and `SESSION_SECRET`. Open `http://localhost:4000` in a browser. Sign up, add a task, log out, log in. Confirm: no CORS errors in the console, the session cookie is set on the same origin, the SPA loads from `/`, and `/api/*` works.
   - Files: (verification only)
   - Requirements: 14.1, 14.5

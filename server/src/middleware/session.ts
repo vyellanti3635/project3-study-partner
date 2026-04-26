@@ -19,7 +19,13 @@ export const sessionMiddleware = session({
   }),
   cookie: {
     httpOnly: true,
-    secure: env.NODE_ENV === 'production',
+    // In production (Render), TLS is terminated at the load balancer so we
+    // require secure cookies. For local prod-mode smoke tests over plain HTTP,
+    // set LOCAL_HTTP_TEST=1 to disable the secure flag temporarily.
+    // On Render: NODE_ENV=production and LOCAL_HTTP_TEST is unset → secure: true.
+    secure:
+      env.NODE_ENV === 'production' &&
+      process.env.LOCAL_HTTP_TEST !== '1',
     sameSite: 'lax',
     maxAge: SEVEN_DAYS_MS,
     path: '/',
