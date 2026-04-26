@@ -28,7 +28,7 @@ This plan walks a single student-developer from an empty folder to a deployed, g
   - Files: `docs/wireframes/*.html`, `docs/wireframes/README.md`
   - Requirements: 15.4
 
-- [~] 0.5 Initialize git and make the first commit
+- [x] 0.5 Initialize git and make the first commit
   - Run `git init`, stage everything created so far, and commit with a message like `chore: scaffold monorepo and archive wireframes`. Do not push yet; remote setup happens in Phase 11.
   - Files: (git metadata only)
   - Requirements: 15.1, 15.2
@@ -36,53 +36,53 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 1 — Backend Foundation
 
-- [ ] 1.1 Bootstrap the `server/` workspace
+- [x] 1.1 Bootstrap the `server/` workspace
   - Create `server/package.json` with scripts `dev` (tsx watch), `build` (tsc), `start` (node dist), and `test` (vitest). Install runtime deps: `express`, `mongoose`, `express-session`, `connect-mongo`, `bcrypt`, `helmet`, `express-mongo-sanitize`, `express-rate-limit`, `pino`, `pino-http`, `zod`, `dotenv`. Install dev deps: `typescript`, `tsx`, `vitest`, `supertest`, `mongodb-memory-server`, `@types/*`. Add `tsconfig.json` targeting Node 20.
   - Files: `server/package.json`, `server/tsconfig.json`
   - Requirements: 14.2
 
-- [ ] 1.2 Add the env loader and Zod-validated config module
+- [x] 1.2 Add the env loader and Zod-validated config module
   - Create `server/src/config/env.ts` that loads `.env`, parses `process.env` through a Zod schema covering `NODE_ENV`, `PORT`, `SESSION_SECRET` (min 32 chars), and `MONGODB_URI`, and exits the process with a clear message if any are missing or malformed. Export the parsed `env` object as the single source of truth.
   - Files: `server/src/config/env.ts`, `server/.env` (gitignored, local only)
   - Requirements: 14.2, 15.6
   - Depends on: 1.1
 
-- [ ] 1.3 Add the Mongoose connection helper
+- [x] 1.3 Add the Mongoose connection helper
   - Create `server/src/config/db.ts` exporting `connectDb()` which calls `mongoose.connect(env.MONGODB_URI)`, sets `mongoose.set('strictQuery', true)`, and logs the connection event. Handle connection errors by logging and re-throwing so the caller can decide whether to exit.
   - Files: `server/src/config/db.ts`
   - Requirements: 14.3
   - Depends on: 1.2
 
-- [ ] 1.4 Build the Express app factory
+- [x] 1.4 Build the Express app factory
   - Create `server/src/app.ts` exporting `createApp()` that wires helmet, `express.json()`, `express-mongo-sanitize`, `pino-http`, the (yet-to-be-added) session middleware, the API router placeholder, the `notFound` handler, and the `errorHandler`. Keep it framework-only — no listen call here. Set `app.set('trust proxy', 1)` when `NODE_ENV === 'production'`.
   - Files: `server/src/app.ts`
   - Requirements: 13.2, 13.4
   - Depends on: 1.2
 
-- [ ] 1.5 Add the entrypoint and process bootstrap
+- [x] 1.5 Add the entrypoint and process bootstrap
   - Create `server/src/index.ts` that calls `connectDb()`, then `createApp()`, then `app.listen(env.PORT)`. Wire SIGTERM/SIGINT handlers to close the HTTP server and the Mongoose connection cleanly. Add `dist/` to `server/.gitignore`.
   - Files: `server/src/index.ts`, `server/.gitignore`
   - Requirements: 14.2
   - Depends on: 1.3, 1.4
 
-- [ ] 1.6 Implement the central error middleware and `AppError` class
+- [x] 1.6 Implement the central error middleware and `AppError` class
   - Create `server/src/lib/httpErrors.ts` (the `AppError` class with `status`, `message`, `fields`) and `server/src/middleware/errorHandler.ts` matching the pseudocode in design.md (handles `AppError`, Mongoose `ValidationError`, duplicate-key `E11000`, and falls through to a 500 with a generic message). Also create `server/src/middleware/notFound.ts` returning 404 in the standard envelope.
   - Files: `server/src/lib/httpErrors.ts`, `server/src/middleware/errorHandler.ts`, `server/src/middleware/notFound.ts`
   - Requirements: 1.5, 4.3, 5.4
   - Depends on: 1.4
 
-- [ ] 1.7 Implement the API response envelope helpers
+- [x] 1.7 Implement the API response envelope helpers
   - Create `server/src/lib/apiResponse.ts` exporting `ok(data, meta?)` and `err(message, fields?)` that produce the `{ success, data, error, meta? }` shape defined in design.md. These will be used by every controller.
   - Files: `server/src/lib/apiResponse.ts`
   - Requirements: 6.9
 
-- [ ] 1.8 Configure pino logging
+- [x] 1.8 Configure pino logging
   - Create `server/src/lib/logger.ts` exporting a configured `pino` logger (pretty-print in dev, JSON in prod). Wire it into `pino-http` in `app.ts`. Make sure no log line ever includes `password`, `passwordHash`, or `MONGODB_URI`.
   - Files: `server/src/lib/logger.ts`
   - Requirements: 1.7, 16.10
   - Depends on: 1.4
 
-- [ ] 1.9 Smoke-test the server locally
+- [x] 1.9 Smoke-test the server locally
   - Add a temporary `GET /api/health` route that returns `ok({ status: 'up' })`. Run `npm run dev:server` and verify the server starts, connects to Atlas, responds 200 to `curl localhost:4000/api/health`. Then remove the temporary route. This is just a checkpoint that Phase 1 plumbing works.
   - Files: (temporary edit to `server/src/app.ts`)
   - Requirements: 14.2
