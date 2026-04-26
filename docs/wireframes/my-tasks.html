@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wireframe — My Tasks</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">StudyPartner</div>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#" class="active">My Tasks</a>
+      <a href="#">Profile</a>
+      <a href="#" class="btn-outline">Logout</a>
+    </nav>
+  </div>
+
+  <div class="p-24">
+
+    <!-- Top bar: search + add -->
+    <div class="flex-between" style="margin-bottom:12px;">
+      <h2 style="font-size:18px;">My Tasks</h2>
+      <a href="06-add-task.html">
+        <button class="btn btn-primary btn-sm">+ Add Task</button>
+      </a>
+    </div>
+
+    <!-- Search bar -->
+    <div class="search-bar" style="margin-bottom:10px;">
+      <span>[search]</span>
+      <input type="text" placeholder="Search tasks..." />
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs" style="margin-bottom:10px;">
+      <div class="filter-tab active">All</div>
+      <div class="filter-tab">Math 101</div>
+      <div class="filter-tab">CS 310</div>
+      <div class="filter-tab">ENG 201</div>
+      <div class="filter-tab">BUS 410</div>
+    </div>
+
+    <!-- Sort row -->
+    <div class="flex" style="align-items:center;gap:8px;margin-bottom:16px;font-size:11px;color:#888;">
+      <span>Sort by:</span>
+      <div class="filter-tab active">Due Date ↑</div>
+      <div class="filter-tab">Priority</div>
+      <div class="filter-tab">Subject</div>
+      <div class="filter-tab">Status</div>
+    </div>
+
+    <!-- Task list -->
+    <table class="wf-table">
+      <thead>
+        <tr>
+          <th style="width:32px;"></th>
+          <th>Task</th>
+          <th>Subject</th>
+          <th>Due Date</th>
+          <th>Priority</th>
+          <th style="width:100px;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td><span class="wf-check"></span></td>
+          <td class="bold">Math Assignment Ch. 5</td>
+          <td class="text-muted">Math 101</td>
+          <td class="text-muted">Apr 2</td>
+          <td><span class="badge">High</span></td>
+          <td class="text-muted text-sm">[edit] [delete]</td>
+        </tr>
+
+        <tr>
+          <td><span class="wf-check checked"></span></td>
+          <td class="text-muted" style="text-decoration:line-through;">Read Chapter 3</td>
+          <td class="text-muted">ENG 201</td>
+          <td class="text-muted">Mar 30</td>
+          <td><span class="badge">Low</span></td>
+          <td class="text-muted text-sm">[edit] [delete]</td>
+        </tr>
+
+        <tr>
+          <td><span class="wf-check"></span></td>
+          <td class="bold">Build REST API Lab</td>
+          <td class="text-muted">CS 310</td>
+          <td class="text-muted">Apr 5</td>
+          <td><span class="badge">Medium</span></td>
+          <td class="text-muted text-sm">[edit] [delete]</td>
+        </tr>
+
+        <tr>
+          <td><span class="wf-check"></span></td>
+          <td class="bold">Marketing Case Study</td>
+          <td class="text-muted">BUS 410</td>
+          <td class="text-muted">Apr 8</td>
+          <td><span class="badge">Medium</span></td>
+          <td class="text-muted text-sm">[edit] [delete]</td>
+        </tr>
+
+        <tr>
+          <td><span class="wf-check checked"></span></td>
+          <td class="text-muted" style="text-decoration:line-through;">Statistics HW 4</td>
+          <td class="text-muted">Math 101</td>
+          <td class="text-muted">Mar 28</td>
+          <td><span class="badge">High</span></td>
+          <td class="text-muted text-sm">[edit] [delete]</td>
+        </tr>
+
+        <tr>
+          <td><span class="wf-check"></span></td>
+          <td class="bold">Final Essay Outline</td>
+          <td class="text-muted">ENG 201</td>
+          <td class="text-muted">Apr 12</td>
+          <td><span class="badge">High</span></td>
+          <td class="text-muted text-sm">[edit] [delete]</td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <!-- Pagination placeholder -->
+    <div class="flex" style="gap:6px;margin-top:16px;align-items:center;">
+      <span class="text-muted text-sm">Showing 6 of 12 tasks</span>
+      <div style="margin-left:auto;display:flex;gap:4px;">
+        <button class="btn btn-secondary btn-sm">← Prev</button>
+        <button class="btn btn-primary btn-sm">Next →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<p class="annotation" style="padding:8px 16px;">
+  ① Navbar &nbsp; ② Search bar &nbsp; ③ Subject filter tabs &nbsp; ④ Sort row &nbsp; ⑤ Task table with checkbox, strikethrough for completed &nbsp; ⑥ Pagination
+</p>
+</body>
+</html>

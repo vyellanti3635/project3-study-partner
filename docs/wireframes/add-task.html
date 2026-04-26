@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wireframe — Add / Edit Task</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">StudyPartner</div>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#" class="active">My Tasks</a>
+      <a href="#">Profile</a>
+      <a href="#" class="btn-outline">Logout</a>
+    </nav>
+  </div>
+
+  <div class="p-24" style="max-width:860px;margin:0 auto;">
+
+    <!-- Breadcrumb -->
+    <div class="text-muted text-sm" style="margin-bottom:12px;">
+      <a href="05-my-tasks.html" style="color:#777;">My Tasks</a> / Add New Task
+    </div>
+
+    <div class="card">
+      <div style="border-top:4px solid #444;margin:-16px -16px 20px;"></div>
+      <h2 style="font-size:20px;margin-bottom:4px;">Add New Task</h2>
+      <p class="text-muted" style="margin-bottom:18px;">Fields marked with * are required.</p>
+      <hr class="divider" />
+
+      <!-- Two-column row -->
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Task Title *</label>
+          <input type="text" placeholder="e.g. Complete Assignment 3" />
+          <div class="error-msg">Task title is required</div>
+        </div>
+        <div class="form-group">
+          <label>Subject *</label>
+          <select>
+            <option>Select subject...</option>
+            <option>Math 101</option>
+            <option>CS 310</option>
+            <option>ENG 201</option>
+            <option>BUS 410</option>
+          </select>
+          <div class="error-msg">Please select a subject</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Due Date *</label>
+          <input type="text" placeholder="MM / DD / YYYY" />
+        </div>
+        <div class="form-group">
+          <label>Priority *</label>
+          <select>
+            <option>Select priority...</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea rows="4" placeholder="Add any extra notes or reminders here..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Status</label>
+        <select>
+          <option>Not Started</option>
+          <option>In Progress</option>
+          <option>Completed</option>
+        </select>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Actions -->
+      <div class="flex" style="gap:10px;justify-content:flex-end;">
+        <a href="05-my-tasks.html">
+          <button class="btn btn-secondary">Cancel</button>
+        </a>
+        <button class="btn btn-primary">Save Task</button>
+      </div>
+
+    </div>
+
+    <p class="text-muted text-sm mt-16">
+      * Edit mode uses the same form — fields are pre-filled with the existing task data.
+    </p>
+
+  </div>
+</div>
+<p class="annotation" style="padding:8px 16px;">
+  ① Breadcrumb &nbsp; ② Two-column form layout &nbsp; ③ Inline validation messages &nbsp; ④ Notes textarea &nbsp; ⑤ Status dropdown &nbsp; ⑥ Save / Cancel actions
+</p>
+</body>
+</html>

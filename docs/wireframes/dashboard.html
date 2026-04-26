@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wireframe — Dashboard</title>
+  <link rel="stylesheet" href="wireframe.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">StudyPartner</div>
+    <nav>
+      <a href="#" class="active">Dashboard</a>
+      <a href="#">My Tasks</a>
+      <a href="#">Profile</a>
+      <a href="#" class="btn-outline">Logout</a>
+    </nav>
+  </div>
+
+  <!-- Welcome bar -->
+  <div style="background:#f0f0f0;border-bottom:1px solid #ddd;padding:10px 24px;">
+    <span class="bold">Good morning, Vivek</span>
+    <span class="text-muted"> — You have 3 tasks due today.</span>
+  </div>
+
+  <div class="p-24">
+
+    <!-- Stat cards -->
+    <div class="grid-4" style="margin-bottom:24px;">
+      <div class="stat-card">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Total Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Due Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Subjects</div>
+      </div>
+    </div>
+
+    <!-- Two columns -->
+    <div style="display:grid;grid-template-columns:1fr 380px;gap:24px;">
+
+      <!-- Due Today table -->
+      <div>
+        <div class="section-label">Due Today</div>
+        <table class="wf-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Subject</th>
+              <th>Due</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="wf-check"></span> Math Assignment</td>
+              <td class="text-muted">Math 101</td>
+              <td class="text-muted">Apr 2</td>
+              <td><span class="badge">High</span></td>
+            </tr>
+            <tr>
+              <td><span class="wf-check"></span> CS Lab Report</td>
+              <td class="text-muted">CS 310</td>
+              <td class="text-muted">Apr 2</td>
+              <td><span class="badge">Medium</span></td>
+            </tr>
+            <tr>
+              <td><span class="wf-check"></span> Essay Draft</td>
+              <td class="text-muted">ENG 201</td>
+              <td class="text-muted">Apr 2</td>
+              <td><span class="badge">Low</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mt-16">
+          <a href="#" style="font-size:12px;color:#555;">View all tasks →</a>
+        </div>
+      </div>
+
+      <!-- Progress panel -->
+      <div>
+        <div class="section-label">Progress This Week</div>
+        <div class="card">
+
+          <div style="margin-bottom:14px;">
+            <div class="flex-between">
+              <span class="text-sm">Math 101</span>
+              <span class="text-muted">70%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:70%;"></div></div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div class="flex-between">
+              <span class="text-sm">CS 310</span>
+              <span class="text-muted">45%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:45%;"></div></div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div class="flex-between">
+              <span class="text-sm">ENG 201</span>
+              <span class="text-muted">90%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:90%;"></div></div>
+          </div>
+
+          <div>
+            <div class="flex-between">
+              <span class="text-sm">BUS 410</span>
+              <span class="text-muted">30%</span>
+            </div>
+            <div class="progress-wrap"><div class="progress-fill" style="width:30%;"></div></div>
+          </div>
+
+        </div>
+
+        <!-- Upcoming -->
+        <div class="section-label" style="margin-top:20px;">Upcoming</div>
+        <div class="card">
+          <div style="font-size:12px;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px;">
+            <span class="bold">Marketing Case Study</span>
+            <span class="text-muted"> — BUS 410 · Apr 8</span>
+          </div>
+          <div style="font-size:12px;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px;">
+            <span class="bold">Build REST API Lab</span>
+            <span class="text-muted"> — CS 310 · Apr 5</span>
+          </div>
+          <div style="font-size:12px;">
+            <span class="bold">Final Essay</span>
+            <span class="text-muted"> — ENG 201 · Apr 12</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+<p class="annotation" style="padding:8px 16px;">
+  ① Navbar (authenticated) &nbsp; ② Welcome bar &nbsp; ③ Stat cards row &nbsp; ④ Due Today table &nbsp; ⑤ Progress bars per subject &nbsp; ⑥ Upcoming tasks
+</p>
+</body>
+</html>
