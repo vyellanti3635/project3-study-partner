@@ -7,6 +7,9 @@ import { env } from './config/env';
 import { logger } from './lib/logger';
 import { sessionMiddleware } from './middleware/session';
 import authRouter from './routes/auth.routes';
+import subjectsRouter from './routes/subjects.routes';
+import tasksRouter from './routes/tasks.routes';
+import userRouter from './routes/user.routes';
 import { notFound } from './middleware/notFound';
 import { errorHandler } from './middleware/errorHandler';
 
@@ -59,6 +62,15 @@ export function createApp(): Application {
 
   // Auth routes
   app.use('/api/auth', authRouter);
+
+  // Subjects routes
+  app.use('/api/subjects', subjectsRouter);
+
+  // Tasks routes (includes /today, /upcoming, /stats, and CRUD /:id)
+  app.use('/api/tasks', tasksRouter);
+
+  // User profile routes
+  app.use('/api/user', userRouter);
 
   // 404 and central error handler (must be last)
   app.use(notFound);

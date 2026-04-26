@@ -165,69 +165,69 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 3 — Tasks, Subjects, and Profile API
 
-- [ ] 3.1 Define the Subject Mongoose model
+- [x] 3.1 Define the Subject Mongoose model
   - Create `server/src/models/Subject.ts` with `userId` (ref User, required, indexed), `name` (1-50, trimmed), and the compound index `{ userId: 1, name: 1 }` with `collation: { locale: 'en', strength: 2 }` for case-insensitive uniqueness per user.
   - Files: `server/src/models/Subject.ts`
   - Requirements: 8.2, 8.3
 
-- [ ] 3.2 Define the Task Mongoose model
+- [x] 3.2 Define the Task Mongoose model
   - Create `server/src/models/Task.ts` with `userId`, `subjectId`, `title` (1-200, trimmed), `notes` (optional, max 1000), `dueDate` (Date, required), `priority` enum, `status` enum. Add the three indexes from design.md: `(userId, dueDate)`, `(userId, subjectId)`, `(userId, status)`.
   - Files: `server/src/models/Task.ts`
   - Requirements: 5.1, 5.2, 6.1, 9.3, 9.5
 
-- [ ] 3.3 Define the shared Zod schemas for subjects and tasks
+- [x] 3.3 Define the shared Zod schemas for subjects and tasks
   - Create `client/src/schemas/subject.schema.ts` (`subjectCreateSchema`: name 1-50) and `client/src/schemas/task.schema.ts` (`taskCreateSchema` per design.md, plus a `taskUpdateSchema` that wraps every field in `.optional()` for PATCH semantics). Export inferred types.
   - Files: `client/src/schemas/subject.schema.ts`, `client/src/schemas/task.schema.ts`
   - Requirements: 5.1, 5.4, 6.3, 8.2
 
-- [ ] 3.4 Define the shared Zod schemas for the user profile flows
+- [x] 3.4 Define the shared Zod schemas for the user profile flows
   - Create `client/src/schemas/user.schema.ts` with `profileUpdateSchema` (`name?`, `email?`, `currentPassword?` — required when email present, enforced via `superRefine`) and `passwordChangeSchema` (`currentPassword`, `newPassword` >= 8, `confirmPassword` matching).
   - Files: `client/src/schemas/user.schema.ts`
   - Requirements: 16.3, 16.4, 16.7
 
-- [ ] 3.5 Implement the subject controller and router
+- [x] 3.5 Implement the subject controller and router
   - Create `server/src/controllers/subjects.controller.ts` with `list` (returns user-scoped subjects) and `create` (creates the subject; on `E11000` duplicate-key, fetches the existing one and returns 409 with that record's data, per Req 8.3 and the API table). Wire `server/src/routes/subjects.routes.ts` for `GET /` and `POST /`, both behind `requireAuth`. Mount under `/api/subjects`.
   - Files: `server/src/controllers/subjects.controller.ts`, `server/src/routes/subjects.routes.ts`, `server/src/app.ts`
   - Requirements: 8.1, 8.2, 8.3, 8.5
   - Depends on: 3.1, 3.3, 2.4, 2.5
 
-- [ ] 3.6 Implement the task controller — create
+- [x] 3.6 Implement the task controller — create
   - In `server/src/controllers/tasks.controller.ts`, add `create`: re-validate via the validate middleware, also verify the `subjectId` belongs to the current user (else 400 "Invalid subject"), insert the task with `userId = req.session.userId`, return 201 with the task. Wire `POST /api/tasks` in the router with `requireAuth + validate(taskCreateSchema)`.
   - Files: `server/src/controllers/tasks.controller.ts`, `server/src/routes/tasks.routes.ts`
   - Requirements: 5.2, 5.4, 5.5
   - Depends on: 3.2, 3.3
 
-- [ ] 3.7 Implement the task controller — list with pagination, filter, search, sort
+- [x] 3.7 Implement the task controller — list with pagination, filter, search, sort
   - Add `list`: parse query params `page` (default 1), `limit` (default 6, capped at 50), `subjectId`, `q`, `sort`, `status`. Build the Mongo filter scoped to `userId`, optional subject, optional status, optional case-insensitive title regex from `q`. Apply the sort map (Due Date asc, Priority High→Low, Subject A→Z, Status). Return `{ data, meta: { total, page, limit } }` using `Task.countDocuments` + `.find().sort().skip().limit()`. Wire `GET /api/tasks`.
   - Files: `server/src/controllers/tasks.controller.ts`, `server/src/routes/tasks.routes.ts`
   - Requirements: 6.1, 6.8, 6.9, 7.2, 7.3, 7.4
   - Depends on: 3.6
 
-- [ ] 3.8 Implement the task controller — get by id, update, delete
+- [x] 3.8 Implement the task controller — get by id, update, delete
   - Add `getById`, `update` (PATCH semantics — only the fields present in the body are applied; re-validate `subjectId` ownership if changed), and `remove`. Each must scope the query by `{ _id, userId: req.session.userId }` so cross-user access yields 404 (Req 4.3). Wire `GET /:id`, `PATCH /:id` (with `validate(taskUpdateSchema)`), `DELETE /:id`.
   - Files: `server/src/controllers/tasks.controller.ts`, `server/src/routes/tasks.routes.ts`
   - Requirements: 4.3, 4.4, 6.2, 6.3, 6.4, 6.5, 6.7
   - Depends on: 3.7
 
-- [ ] 3.9 Implement the dashboard endpoints — `today`, `upcoming`, `stats`
+- [x] 3.9 Implement the dashboard endpoints — `today`, `upcoming`, `stats`
   - Add three controller methods. `today`: tasks where `dueDate` is between local-midnight-today and tomorrow AND status != Completed. `upcoming`: next 5 by `dueDate` asc, dueDate > today, status != Completed. `stats`: `{ total, dueToday, completed, subjects, weeklyProgress }` where `weeklyProgress` is an array of `{ subjectId, name, percent }` for the current ISO week (omit subjects with zero tasks). Wire `GET /api/tasks/today`, `/api/tasks/upcoming`, `/api/tasks/stats` (route order matters — these must come before `GET /:id`).
   - Files: `server/src/controllers/tasks.controller.ts`, `server/src/routes/tasks.routes.ts`
   - Requirements: 9.1, 9.2, 9.3, 9.4, 9.5
   - Depends on: 3.8
 
-- [ ] 3.10 Implement the user profile controller — update profile
+- [x] 3.10 Implement the user profile controller — update profile
   - Create `server/src/controllers/user.controller.ts` with `updateProfile`: accept `name?` and `email?`. If `email` differs from current, require `currentPassword` and verify with bcrypt (else 401). On email collision with a different user, 409. Return the updated user. Wire `PATCH /api/user/profile` with `requireAuth + validate(profileUpdateSchema)`.
   - Files: `server/src/controllers/user.controller.ts`, `server/src/routes/user.routes.ts`, `server/src/app.ts`
   - Requirements: 16.2, 16.3, 16.4, 16.5
   - Depends on: 3.4
 
-- [ ] 3.11 Implement the user profile controller — change password
+- [x] 3.11 Implement the user profile controller — change password
   - Add `changePassword` to the same controller: verify `currentPassword` via bcrypt (else 401 "Current password is incorrect"), enforce `newPassword` >= 8 and `confirmPassword` match (handled by the Zod schema), re-hash with cost 12, save. Keep the existing session intact (do not destroy or rotate). Wire `PATCH /api/user/password` with `requireAuth + validate(passwordChangeSchema)`. Return 204.
   - Files: `server/src/controllers/user.controller.ts`, `server/src/routes/user.routes.ts`
   - Requirements: 16.7, 16.8, 16.9, 16.10
   - Depends on: 3.10
 
-- [ ] 3.12 Backend checkpoint — manual end-to-end exercise
+- [x] 3.12 Backend checkpoint — manual end-to-end exercise
   - With cookie-persistent curl: signup → create subject → create task → list tasks (verify pagination meta) → patch task title → toggle status to Completed → fetch `/api/tasks/stats` (verify `completed` increments) → delete task → patch profile email (with currentPassword) → change password → login again with the new password. Verify each response shape matches the API table. Fix any deviation before moving on.
   - Files: (verification only)
   - Requirements: 1.2, 5.2, 6.1, 6.3, 6.4, 6.5, 8.2, 9.2, 16.3, 16.7
