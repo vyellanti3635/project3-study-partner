@@ -6,6 +6,8 @@ import { AuthProvider } from './auth/AuthProvider';
 import { ToastProvider } from './components/Toast/ToastProvider';
 import App from './App';
 import './styles/global.scss';
+// Register service worker for PWA (Req 12.2) — side effect only
+import './pwa';
 
 const queryClient = new QueryClient({
   defaultOptions: {

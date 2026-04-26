@@ -438,18 +438,18 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 8 — PWA Wiring
 
-- [ ] 8.1 Add manifest assets
+- [x] 8.1 Add manifest assets
   - Place a 192x192 and a 512x512 PNG icon under `client/public/`. Keep them simple — a black square with the letters "SP" in white is fine for a school project. Also create `client/public/offline.html` as a static page with the SP mark, an "You are offline" message, and a Retry button. No emojis.
   - Files: `client/public/icon-192.png`, `client/public/icon-512.png`, `client/public/offline.html`
   - Requirements: 12.1, 12.3
 
-- [ ] 8.2 Configure `vite-plugin-pwa` fully
+- [x] 8.2 Configure `vite-plugin-pwa` fully
   - In `client/vite.config.ts`, replace the placeholder VitePWA call with the full config from design.md: `registerType: 'autoUpdate'`, the manifest fields (name, short_name, start_url, display, background_color `#ffffff`, theme_color `#111111` to match the B/W aesthetic, both icons including a maskable variant), and the `workbox` config with `navigateFallback: '/offline.html'` and `navigateFallbackDenylist: [/^\/api\//]`.
   - Files: `client/vite.config.ts`
   - Requirements: 12.1, 12.2, 12.5
   - Depends on: 8.1
 
-- [ ] 8.3 Verify PWA behavior in production preview
+- [x] 8.3 Verify PWA behavior in production preview
   - Run `npm run build` then `npm run preview` in the client. In Chrome DevTools Application tab, confirm: manifest is detected with the correct fields, service worker is registered, the install prompt is available. Toggle "Offline" in the Network tab and reload — the offline.html should render. Visit `/api/auth/me` while offline — should fail at the network layer, NOT serve a cached response.
   - Files: (verification only)
   - Requirements: 12.3, 12.4, 12.5
