@@ -1,0 +1,37 @@
+@use '../../styles/tokens' as t;
+
+.pageHeader {
+  margin-bottom: t.$space-4;
+}
+
+.filterTabs {
+  // plain flex wrapping
+}
+
+.sortRow {
+  font-size: t.$font-size-sm;
+}
+
+.taskTable {
+  border: 1px solid t.$color-border;
+
+  th {
+    font-weight: t.$font-weight-medium;
+    background: t.$color-surface;
+    font-size: t.$font-size-sm;
+    white-space: nowrap;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+}
+
+.taskTitle {
+  font-weight: t.$font-weight-medium;
+}
+
+.strikethrough {
+  text-decoration: line-through;
+  color: t.$color-text-muted;
+}

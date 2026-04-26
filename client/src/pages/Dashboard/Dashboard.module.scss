@@ -1,0 +1,99 @@
+@use '../../styles/tokens' as t;
+
+.welcomeBar {
+  background: t.$color-surface;
+  border-bottom: 1px solid t.$color-border;
+  padding: t.$space-3 t.$space-6;
+  font-size: t.$font-size-base;
+}
+
+.welcomeName {
+  font-weight: t.$font-weight-bold;
+}
+
+.welcomeSub {
+  color: t.$color-text-muted;
+}
+
+.statCard {
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-base;
+  padding: t.$space-4;
+  background: t.$color-background;
+  text-align: center;
+}
+
+.statNum {
+  font-size: t.$font-size-2xl;
+  font-weight: t.$font-weight-bold;
+  color: t.$color-primary;
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: t.$font-size-sm;
+  color: t.$color-text-muted;
+  margin-top: t.$space-1;
+}
+
+.sectionLabel {
+  font-size: t.$font-size-sm;
+  font-weight: t.$font-weight-bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: t.$color-text-muted;
+  margin-bottom: t.$space-2;
+}
+
+.dueTodayTable {
+  font-size: t.$font-size-sm;
+  border: 1px solid t.$color-border;
+
+  th {
+    font-weight: t.$font-weight-medium;
+    background: t.$color-surface;
+    white-space: nowrap;
+  }
+}
+
+.strikethrough {
+  text-decoration: line-through;
+  color: t.$color-text-muted;
+}
+
+.viewAllLink {
+  font-size: t.$font-size-sm;
+  color: t.$color-secondary;
+
+  &:hover {
+    color: t.$color-primary;
+  }
+}
+
+.card {
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-base;
+  padding: t.$space-4;
+  background: t.$color-background;
+}
+
+.progressItem {
+  margin-bottom: t.$space-4;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: t.$space-1;
+}
+
+.upcomingItem {
+  padding-bottom: t.$space-2;
+  margin-bottom: t.$space-2;
+  border-bottom: 1px solid t.$color-border-light;
+}
+
+.upcomingTitle {
+  font-weight: t.$font-weight-medium;
+  font-size: t.$font-size-sm;
+}

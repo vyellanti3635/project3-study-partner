@@ -1,0 +1,12 @@
+@use '../../styles/tokens' as t;
+
+.breadcrumb {
+  font-size: t.$font-size-sm;
+}
+
+.cardAccent {
+  height: 4px;
+  background: t.$color-primary;
+  margin: -1px -1px 0;
+  border-radius: t.$radius-base t.$radius-base 0 0;
+}

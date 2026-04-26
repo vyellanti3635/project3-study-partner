@@ -1,0 +1,22 @@
+@use '../../styles/tokens' as t;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-1;
+  margin-bottom: t.$space-1;
+}
+
+.label {
+  font-size: t.$font-size-sm;
+  font-weight: t.$font-weight-medium;
+  color: t.$color-text;
+}
+
+.required {
+  color: t.$color-error;
+}
+
+.actions {
+  margin-top: t.$space-4;
+}

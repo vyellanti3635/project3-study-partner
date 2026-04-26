@@ -330,79 +330,79 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 6 — Authenticated App Pages
 
-- [ ] 6.1 Wire the protected route shell
+- [x] 6.1 Wire the protected route shell
   - Edit `client/src/App.tsx` to add `<Route path="/app" element={<ProtectedRoute />}>` with nested children for `dashboard`, `tasks`, `tasks/new`, `tasks/:id/edit`, `profile`. Each renders a placeholder for now; pages land in subsequent tasks.
   - Files: `client/src/App.tsx`
   - Requirements: 4.1
   - Depends on: 5.5
 
-- [ ] 6.2 Build the React Query hooks for tasks and subjects
+- [x] 6.2 Build the React Query hooks for tasks and subjects
   - Create `client/src/hooks/useTasks.ts` exporting `useTasksList(query)`, `useTaskById(id)`, `useTodayTasks()`, `useUpcomingTasks()`, `useTaskStats()`, plus mutations `useCreateTask`, `useUpdateTask`, `useDeleteTask` that all `invalidateQueries(['tasks'])`. Create `client/src/hooks/useSubjects.ts` with `useSubjectsList()` and `useCreateSubject()`.
   - Files: `client/src/hooks/useTasks.ts`, `client/src/hooks/useSubjects.ts`
   - Requirements: 6.6, 9.6
   - Depends on: 4.5
 
-- [ ] 6.3 Build the Dashboard page
+- [x] 6.3 Build the Dashboard page
   - Create `client/src/pages/Dashboard/Dashboard.tsx` rendering the auth Navbar, a `<WelcomeBar />` ("Welcome back, {firstName}. You have {n} tasks due today."), `<StatCardsRow />` (4 cards: Total / Due Today / Completed / Subjects), `<DueTodayPanel />` (table from `useTodayTasks`), `<WeeklyProgressPanel />` (per-subject Bootstrap progress bars from `stats.weeklyProgress`), `<UpcomingPanel />` (from `useUpcomingTasks`). Plain styling, no charts, no gradients.
   - Files: `client/src/pages/Dashboard/Dashboard.tsx`, `client/src/pages/Dashboard/Dashboard.module.scss`, plus colocated panel components
   - Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6
   - Depends on: 6.2
 
-- [ ] 6.4 Build the MyTasks page — base layout, table, toggle, delete
+- [x] 6.4 Build the MyTasks page — base layout, table, toggle, delete
   - Create `client/src/pages/MyTasks/MyTasks.tsx` rendering the page header with an "Add Task" button, a `<TaskTable />` with columns matching the wireframe (checkbox, title, subject, due date, priority, actions), per-row Edit and Delete buttons. Hook the checkbox to a `useUpdateTask` mutation that flips status. Show a confirmation dialog for Delete.
   - Files: `client/src/pages/MyTasks/MyTasks.tsx`, `client/src/pages/MyTasks/MyTasks.module.scss`, `client/src/components/ConfirmDialog/*`
   - Requirements: 6.1, 6.4, 6.5, 6.6
   - Depends on: 6.2
 
-- [ ] 6.5 Add filters, search, and sort to MyTasks
+- [x] 6.5 Add filters, search, and sort to MyTasks
   - Extend MyTasks with a `<FilterBar />`: `<SubjectTabs />` (All + one tab per subject from `useSubjectsList`), a `<SearchInput />` debounced 250ms via `useDebounce`, and a `<SortSelect />` (Due Date asc, Priority H→L, Subject A→Z, Status). Each control updates a local query state object that drives the `useTasksList(query)` call. Render the empty state when no tasks match.
   - Files: `client/src/pages/MyTasks/MyTasks.tsx` (extended), `client/src/pages/MyTasks/FilterBar.tsx`
   - Requirements: 7.1, 7.2, 7.3, 7.4, 7.5
   - Depends on: 6.4
 
-- [ ] 6.6 Add pagination to MyTasks
+- [x] 6.6 Add pagination to MyTasks
   - Build `client/src/components/Pagination/Pagination.tsx` rendering Prev/Next buttons (disabled at boundaries) and a "Showing X of Y" footer text. Wire it into MyTasks: page-size 6 fixed, current page in local state, `setPage(1)` whenever any filter/search/sort changes.
   - Files: `client/src/components/Pagination/Pagination.tsx`, `client/src/components/Pagination/Pagination.module.scss`, `client/src/pages/MyTasks/MyTasks.tsx`
   - Requirements: 6.8, 6.9, 6.10
   - Depends on: 6.5
 
-- [ ] 6.7 Build the shared `<TaskForm />` component
+- [x] 6.7 Build the shared `<TaskForm />` component
   - Create `client/src/components/TaskForm/TaskForm.tsx` accepting `mode: 'create' | 'edit'` and `initialValues?: Task`. Fields: title, subject (with the inline "+ New subject" option that calls `useCreateSubject`; if 409, transparently use the returned existing subject id per Req 8.3), dueDate, priority, status, notes. `react-hook-form + zodResolver(taskCreateSchema)`. Emits `onSubmit(values)` to the parent.
   - Files: `client/src/components/TaskForm/TaskForm.tsx`, `client/src/components/TaskForm/TaskForm.module.scss`
   - Requirements: 5.1, 5.3, 5.4, 8.1, 8.3
   - Depends on: 6.2, 4.10
 
-- [ ] 6.8 Build the AddTask page
+- [x] 6.8 Build the AddTask page
   - Create `client/src/pages/AddTask/AddTask.tsx` rendering `<PageHeader title="Add Task" />` and `<TaskForm mode="create" onSubmit={create} />`. On success, `navigate('/app/tasks')`. On Cancel, navigate back without submitting. Handle 400 server errors by mapping `error.fields` onto the form via `setError`.
   - Files: `client/src/pages/AddTask/AddTask.tsx`, `client/src/pages/AddTask/AddTask.module.scss`
   - Requirements: 5.1, 5.2, 5.4, 5.5, 5.6, 5.7
   - Depends on: 6.7
 
-- [ ] 6.9 Build the EditTask page (full page, not modal)
+- [x] 6.9 Build the EditTask page (full page, not modal)
   - Create `client/src/pages/EditTask/EditTask.tsx` reading `:id` from the route, fetching via `useTaskById`, rendering `<TaskForm mode="edit" initialValues={task} onSubmit={update} />`. On 404 (task not owned/missing), render the "Task not found" empty state with a link back to `/app/tasks`. On success, navigate back to `/app/tasks`.
   - Files: `client/src/pages/EditTask/EditTask.tsx`, `client/src/pages/EditTask/EditTask.module.scss`
   - Requirements: 6.2, 6.3, 6.7
   - Depends on: 6.7
 
-- [ ] 6.10 Build the Profile page — Account Information card
+- [x] 6.10 Build the Profile page — Account Information card
   - Create `client/src/pages/Profile/Profile.tsx` with a single-column 640px max-width layout. First card: "Account Information" with editable `name` and `email` fields pre-filled from `useAuth().user`, plus a conditionally-rendered `currentPassword` field that appears only when `email` is dirty. Save button disabled until at least one field has changed. On submit, call `user.updateProfile`, then `auth.refresh()` so the navbar name updates. Show a success toast.
   - Files: `client/src/pages/Profile/Profile.tsx`, `client/src/pages/Profile/Profile.module.scss`
   - Requirements: 16.1, 16.2, 16.3, 16.4, 16.5
   - Depends on: 4.6, 4.10
 
-- [ ] 6.11 Add the Change Password card to the Profile page
+- [x] 6.11 Add the Change Password card to the Profile page
   - Extend `Profile.tsx` with the second card containing three password fields and an "Update Password" button. On submit, call `user.changePassword`, show a success toast, clear all three fields. Surface 401 ("Current password is incorrect") inline next to the current-password field. Session must remain valid (do not force re-login).
   - Files: `client/src/pages/Profile/Profile.tsx` (extended)
   - Requirements: 16.6, 16.7, 16.8, 16.9, 16.10
   - Depends on: 6.10
 
-- [ ] 6.12 Wire all the pages into the protected route table
+- [x] 6.12 Wire all the pages into the protected route table
   - Replace the placeholder children added in 6.1 with the real page components. Verify each route renders correctly when navigating directly (deep linking).
   - Files: `client/src/App.tsx`
   - Requirements: 4.1
   - Depends on: 6.3, 6.6, 6.8, 6.9, 6.11
 
-- [ ] 6.13 Frontend checkpoint — exercise every page in the browser
+- [x] 6.13 Frontend checkpoint — exercise every page in the browser
   - Run `npm run dev` (both client and server). In a fresh incognito window: visit `/`, sign up, land on `/app/dashboard`, navigate to My Tasks, add a task with a brand-new subject, edit it, toggle complete, delete with confirmation, change page on a longer list, open Profile, change name, change password, log out, log in with the new password. Note any UX or wiring bugs and fix before moving on.
   - Files: (verification only)
   - Requirements: 1.1, 1.6, 5.2, 6.1, 6.4, 6.5, 6.8, 9.1, 16.1, 16.7

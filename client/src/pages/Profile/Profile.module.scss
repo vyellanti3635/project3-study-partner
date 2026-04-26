@@ -1,0 +1,16 @@
+@use '../../styles/tokens' as t;
+
+.profileLayout {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.card {
+  // inherits Bootstrap card styles
+  overflow: hidden;
+}
+
+.cardAccent {
+  height: 4px;
+  background: t.$color-primary;
+}
