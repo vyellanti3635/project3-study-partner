@@ -1,0 +1,73 @@
+@use '../../styles/tokens' as t;
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: t.$color-surface;
+  padding: t.$space-6;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  background: t.$color-background;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-lg;
+  padding: t.$space-8;
+  overflow: hidden;
+}
+
+.cardAccentBar {
+  height: 4px;
+  background-color: t.$color-primary;
+  margin: -#{t.$space-8} -#{t.$space-8} t.$space-6;
+}
+
+.logoPlaceholder {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto t.$space-3;
+  border: 1px solid t.$color-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: t.$font-size-xl;
+  font-weight: t.$font-weight-bold;
+  color: t.$color-primary;
+}
+
+.cardHeader {
+  text-align: center;
+  margin-bottom: t.$space-6;
+}
+
+.cardTitle {
+  font-size: t.$font-size-xl;
+  font-weight: t.$font-weight-bold;
+  color: t.$color-primary;
+  margin-bottom: t.$space-1;
+}
+
+.cardSubtitle {
+  font-size: t.$font-size-sm;
+  color: t.$color-secondary;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid t.$color-border;
+  margin: t.$space-4 0;
+}
+
+.signupLink {
+  text-align: center;
+  font-size: t.$font-size-sm;
+  color: t.$color-secondary;
+
+  a {
+    color: t.$color-primary;
+    font-weight: t.$font-weight-bold;
+  }
+}
