@@ -6,8 +6,10 @@ Built as a Westcliff University capstone project (Project 3).
 
 ## Live Demo
 
-- **Live URL:** https://project3-study-partner.onrender.com (to be confirmed after Phase 10 deploy)
+- **Live URL:** https://project3-study-partner.onrender.com
 - **GitHub:** https://github.com/vyellanti3635/project3-study-partner
+
+Note: Render's free tier sleeps after 15 minutes of inactivity. The first request after a sleep takes about 30 seconds to spin the service back up; subsequent requests are fast.
 
 ## Features
 
@@ -196,6 +198,6 @@ Atlas Network Access must allow `0.0.0.0/0` because Render's free tier has dynam
 ## Submission
 
 - GitHub: https://github.com/vyellanti3635/project3-study-partner
-- Live: (to be added)
+- Live: https://project3-study-partner.onrender.com
 
 Submitted in Module 6 dropbox of the Westcliff GAP portal.
