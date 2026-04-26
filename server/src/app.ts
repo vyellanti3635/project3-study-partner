@@ -1,10 +1,12 @@
-import express, { Application, Router } from 'express';
+import express, { Application } from 'express';
 import helmet from 'helmet';
 import mongoSanitize from 'express-mongo-sanitize';
 import pinoHttp from 'pino-http';
 import cors from 'cors';
 import { env } from './config/env';
 import { logger } from './lib/logger';
+import { sessionMiddleware } from './middleware/session';
+import authRouter from './routes/auth.routes';
 import { notFound } from './middleware/notFound';
 import { errorHandler } from './middleware/errorHandler';
 
@@ -52,12 +54,11 @@ export function createApp(): Application {
     );
   }
 
-  // Session middleware will be mounted here in task 2.2
-  // (placeholder — the session middleware is added after the models exist)
+  // Session middleware (connect-mongo persists sessions in Atlas)
+  app.use(sessionMiddleware);
 
-  // API router placeholder — real routes mounted in later tasks
-  const apiRouter = Router();
-  app.use('/api', apiRouter);
+  // Auth routes
+  app.use('/api/auth', authRouter);
 
   // 404 and central error handler (must be last)
   app.use(notFound);

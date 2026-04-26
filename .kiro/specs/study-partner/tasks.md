@@ -90,74 +90,74 @@ This plan walks a single student-developer from an empty folder to a deployed, g
 
 ### Phase 2 — Auth API and Session Middleware
 
-- [ ] 2.1 Define the User Mongoose model
+- [x] 2.1 Define the User Mongoose model
   - Create `server/src/models/User.ts` matching the schema in design.md: `name` (1-100, trimmed), `email` (lowercased, regex-validated, unique index), `passwordHash` (required). Add a `toJSON` transform that strips `passwordHash` and renames `_id` to `id`. Confirm the unique index on `email` is declared.
   - Files: `server/src/models/User.ts`
   - Requirements: 1.2, 1.7, 16.10
 
-- [ ] 2.2 Configure express-session + connect-mongo
+- [x] 2.2 Configure express-session + connect-mongo
   - Create `server/src/middleware/session.ts` exporting the session middleware configured exactly as design.md specifies: name `sp.sid`, `resave: false`, `saveUninitialized: false`, `rolling: true`, MongoStore with `ttl` 7 days and `touchAfter: 60`, cookie `httpOnly: true`, `secure: NODE_ENV === 'production'`, `sameSite: 'lax'`, `maxAge: 7d`. Mount it in `app.ts` before the API router.
   - Files: `server/src/middleware/session.ts`
   - Requirements: 2.5, 2.6, 13.2
   - Depends on: 1.4, 2.1
 
-- [ ] 2.3 Augment Express types for `req.session.userId`
+- [x] 2.3 Augment Express types for `req.session.userId`
   - Create `server/src/types/express.d.ts` augmenting the `express-session` `SessionData` interface with `userId?: string`. Reference it from `tsconfig.json`'s `include`.
   - Files: `server/src/types/express.d.ts`
   - Requirements: 4.2
   - Depends on: 2.2
 
-- [ ] 2.4 Implement the `requireAuth` middleware
+- [x] 2.4 Implement the `requireAuth` middleware
   - Create `server/src/middleware/requireAuth.ts` matching the design.md sketch: returns 401 with the standard envelope when `req.session.userId` is absent, otherwise calls `next()`.
   - Files: `server/src/middleware/requireAuth.ts`
   - Requirements: 4.2, 3.4
 
-- [ ] 2.5 Add the Zod request-validator factory
+- [x] 2.5 Add the Zod request-validator factory
   - Create `server/src/middleware/validate.ts` matching the `validate(schema)` helper in design.md. On parse failure it returns 400 with field-level errors mapped from `ZodIssue.path.join('.')`. On success it overwrites `req.body` with the parsed (typed) data so handlers receive coerced values.
   - Files: `server/src/middleware/validate.ts`
   - Requirements: 1.5, 5.4, 16.10
 
-- [ ] 2.6 Define the shared auth Zod schemas
+- [x] 2.6 Define the shared auth Zod schemas
   - Create `client/src/schemas/auth.schema.ts` with `signupSchema` (name, email, password >= 8, confirmPassword matching) and `loginSchema` (email, password). The server will import these via the relative path `../../client/src/schemas/auth.schema.ts`. Export inferred TypeScript types alongside.
   - Files: `client/src/schemas/auth.schema.ts`
   - Requirements: 1.4, 1.5, 2.1
 
-- [ ] 2.7 Add the auth rate-limit middleware
+- [x] 2.7 Add the auth rate-limit middleware
   - Create `server/src/middleware/rateLimit.ts` exporting `authRateLimiter` configured for 10 requests per 15 minutes per IP via `express-rate-limit`. Returns 429 with the standard envelope when exceeded. Will be mounted only on `/api/auth/login` and `/api/auth/signup`.
   - Files: `server/src/middleware/rateLimit.ts`
   - Requirements: 2.7
 
-- [ ] 2.8 Implement the auth controller — signup
+- [x] 2.8 Implement the auth controller — signup
   - In `server/src/controllers/auth.controller.ts`, add `signup`: hash the password with `bcrypt.hash(password, 12)`, create the User, set `req.session.userId = String(user._id)`, return 201 with `{ user: { id, name, email } }`. Handle the `E11000` duplicate-email case as 409 "Email is already in use" via the existing error middleware.
   - Files: `server/src/controllers/auth.controller.ts`
   - Requirements: 1.2, 1.3, 1.7
   - Depends on: 2.1, 2.2, 2.5, 2.6
 
-- [ ] 2.9 Implement the auth controller — login
+- [x] 2.9 Implement the auth controller — login
   - Add `login` to the same controller: look up user by email, `bcrypt.compare` the password, on mismatch return 401 with the generic message "Incorrect email or password" (do not reveal which field was wrong). On success, set `req.session.userId` and return 200 with the user envelope.
   - Files: `server/src/controllers/auth.controller.ts`
   - Requirements: 2.2, 2.3
   - Depends on: 2.8
 
-- [ ] 2.10 Implement the auth controller — logout
+- [x] 2.10 Implement the auth controller — logout
   - Add `logout`: call `req.session.destroy()` and `res.clearCookie('sp.sid')`, return 204. If no session exists, still return 204 (idempotent client-side, even if the server-side property of "first call only succeeds" is what matters).
   - Files: `server/src/controllers/auth.controller.ts`
   - Requirements: 3.1, 3.2
   - Depends on: 2.9
 
-- [ ] 2.11 Implement `GET /api/auth/me` (always 200)
+- [x] 2.11 Implement `GET /api/auth/me` (always 200)
   - Add `me`: if `req.session.userId` is set, look up the user and return `200 { user: { id, name, email } }`. If not set, return `200 { user: null }`. Never 401 here — the AuthProvider relies on the always-200 contract (Gate 2 decision D).
   - Files: `server/src/controllers/auth.controller.ts`
   - Requirements: 2.4
   - Depends on: 2.10
 
-- [ ] 2.12 Mount the auth router
+- [x] 2.12 Mount the auth router
   - Create `server/src/routes/auth.routes.ts` wiring `POST /signup` (with rate limit + validate(signupSchema)), `POST /login` (with rate limit + validate(loginSchema)), `POST /logout` (with requireAuth), and `GET /me` to the controller methods. Mount it under `/api/auth` in `app.ts`.
   - Files: `server/src/routes/auth.routes.ts`, `server/src/app.ts`
   - Requirements: 1.1, 2.1, 3.1, 2.4
   - Depends on: 2.7, 2.11
 
-- [ ] 2.13 Manual smoke test of the auth API
+- [x] 2.13 Manual smoke test of the auth API
   - Using `curl` or Postman with cookie persistence, run: signup with a new email → expect 201 + Set-Cookie; `me` → expect 200 with the user; logout → expect 204; `me` again → expect 200 with `user: null`; login with the same credentials → expect 200; signup with the same email a second time → expect 409. Document any deviations and fix before proceeding.
   - Files: (none — verification only)
   - Requirements: 1.2, 1.3, 2.2, 2.3, 2.4, 3.2
